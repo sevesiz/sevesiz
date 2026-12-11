@@ -13,9 +13,14 @@ as admin.
 
 ### Disclosures
 
-- Budibase: host code execution via template injection in
-  automation email subjects. Critical, 9.0.
-  [GHSA-j922-9xgc-6rpq](https://github.com/Budibase/budibase/security/advisories/GHSA-j922-9xgc-6rpq)
+| project | severity | cvss | advisory |
+|:--|:--|:--|:--|
+| **Mercurius**<br>unauthenticated RCE when `jit` is enabled | <img src="assets/sev/critical.png" height="22" alt="Critical"> | 9.8 | [GHSA-f28r-xfwq-677h](https://github.com/mercurius-js/mercurius/security/advisories/GHSA-f28r-xfwq-677h) |
+| **Budibase**<br>host code execution via templated email subjects | <img src="assets/sev/critical.png" height="22" alt="Critical"> | 9.0 | [GHSA-j922-9xgc-6rpq](https://github.com/Budibase/budibase/security/advisories/GHSA-j922-9xgc-6rpq) |
+| **fail2ban**<br>ReDoS in an unreleased filter regex | <img src="assets/sev/low.png" height="22" alt="Low"> | | [GHSA-wmr3-vx6j-2mwx](https://github.com/fail2ban/fail2ban/security/advisories/GHSA-wmr3-vx6j-2mwx) |
+
+Also got [a small fix](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) into the Linux kernel (NC-SI),
+and tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
 Found a bug in something I made? Tell me. I'll honestly be
 more excited than annoyed.
