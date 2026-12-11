@@ -7,7 +7,7 @@ Windows desktop stuff. The rest of the time I'm reading other
 people's code, looking for the one line that lets me log in
 as admin.
 
-- making: full-stack web, native Windows apps, small dev tools
+- building: full-stack web, native Windows apps, small dev tools
 - breaking: pentesting (web, API, mobile), code review, bug bounties
 - messing around: ML experiments that may or may not work
 
