@@ -1,29 +1,16 @@
-<div align="center">
+# hey, I'm sevesiz
 
-# 7xz · sevesiz
+I make things, then try to break them.
 
-**Build it. Break it. Secure it.**
+Mostly web apps and Windows desktop stuff. The rest of the time
+I'm reading other people's code, looking for the one line that
+lets me log in as admin.
 
-Web and desktop apps, built end to end — and taken apart to find what's wrong.
+- making: full-stack web, native Windows apps, small dev tools
+- breaking: pentesting (web, API, mobile), code review, bug bounties
+- messing around: ML experiments that may or may not work
 
-[![Website](https://img.shields.io/badge/7xz.dev-000000?style=for-the-badge)](https://7xz.dev)
+Found a bug in something I made? Tell me. I'll honestly be
+more excited than annoyed.
 
-</div>
-
----
-
-### Development
-- Full-stack web applications, from backend to UI
-- Native desktop apps for Windows
-- Developer tooling and machine learning experiments
-
-### Security
-- **Penetration testing** — web applications, APIs, and mobile apps
-- **Source code review** — tracing data flow to find logic flaws, injections, and auth bypasses
-- **Vulnerability research** — bug bounty and responsible disclosure
-
----
-
-<div align="center">
-<sub>Found a bug in something I built? I'd love to hear about it.</sub>
-</div>
+[7xz.dev](https://7xz.dev)
