@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
+  <img src="assets/banner-light.svg" alt="Advisory: Side effects may include remote code execution." width="100%">
+</picture>
+
 # hey, I'm Sihyeon Park
 
 I run sevesiz, my own small company, and it's my handle too.
@@ -19,10 +24,24 @@ as admin.
 | **Budibase**<br>host code execution via templated email subjects | <img src="assets/sev/critical.png" height="22" alt="Critical"> | 9.0 | [GHSA-j922-9xgc-6rpq](https://github.com/Budibase/budibase/security/advisories/GHSA-j922-9xgc-6rpq) |
 | **fail2ban**<br>ReDoS in an unreleased filter regex | <img src="assets/sev/low.png" height="22" alt="Low"> | | [GHSA-wmr3-vx6j-2mwx](https://github.com/fail2ban/fail2ban/security/advisories/GHSA-wmr3-vx6j-2mwx) |
 
-Also got [a small fix](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) into the Linux kernel (NC-SI),
-and tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
+<sub>CVSS as listed in each advisory.</sub>
 
-Found a bug in something I made? Tell me. I'll honestly be
+### Upstream
+
+| project | type | ref |
+|:--|:--|:--|
+| **Fastify**<br>keep route contexts on a single hidden class so per-request reads stay fast | `perf` | [#7356](https://github.com/fastify/fastify/pull/7356) |
+| **Fastify**<br>`request.url` isn't the route you hit (`/%61dmin` → `/admin`), so don't gate auth on it | `docs` | [#7338](https://github.com/fastify/fastify/pull/7338) |
+| **Linux kernel**<br>small fix in NC-SI | `fix` | [c37dc36](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) |
+
+Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
+
+Found a bug in something I made? [Tell me](mailto:security@7xz.dev). I'll honestly be
 more excited than annoyed.
 
-[7xz.dev](https://7xz.dev)
+<br>
+
+<sub>
+<a href="https://7xz.dev">7xz.dev</a> &nbsp;·&nbsp; say hi at <a href="mailto:me@7xz.dev">me@7xz.dev</a> &nbsp;·&nbsp; report bugs to <a href="mailto:security@7xz.dev">security@7xz.dev</a><br>
+PGP <code>BCE8 E488 62A6 9E2F C936&nbsp;&nbsp;726C 939B 5F60 57DF 5E19</code>
+</sub>
