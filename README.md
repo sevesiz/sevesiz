@@ -30,9 +30,11 @@ as admin.
 
 | project | type | ref |
 |:--|:--|:--|
-| **Fastify**<br>keep route contexts on a single hidden class so per-request reads stay fast | `perf` | [#7356](https://github.com/fastify/fastify/pull/7356) |
-| **Fastify**<br>`request.url` isn't the route you hit (`/%61dmin` → `/admin`), so don't gate auth on it | `docs` | [#7338](https://github.com/fastify/fastify/pull/7338) |
-| **Linux kernel**<br>small fix in NC-SI | `fix` | [c37dc36](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) |
+| **Linux kernel**<br>NC-SI trusted the NIC's channel count, so a bad value hung the driver or oopsed the kernel | <img src="assets/type/fix.png" height="22" alt="Fix"> | [c37dc36](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) |
+| **Fastify**<br>route contexts now share one hidden class, so hot-path reads stop going megamorphic | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#7356](https://github.com/fastify/fastify/pull/7356) |
+| **Fastify**<br>`request.url` isn't the route you hit (`/%61dmin` → `/admin`), so don't gate auth on it | <img src="assets/type/docs.png" height="22" alt="Docs"> | [#7338](https://github.com/fastify/fastify/pull/7338) |
+
+<sub>Both Fastify changes were backported to 5.x.</sub>
 
 Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
