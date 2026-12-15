@@ -45,9 +45,9 @@ as admin.
 
 | contribution | type | ref |
 |:--|:--|:--|
-| fuzzer stopped re-reading the whole run per result (O(n²)) | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#31](https://github.com/mirusu400/Lanius/pull/31) |
-| diffs moved off the proxy's event loop | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#32](https://github.com/mirusu400/Lanius/pull/32) |
-| captures survive shutdown and updates | <img src="assets/type/fix.png" height="22" alt="Fix"> | [#33](https://github.com/mirusu400/Lanius/pull/33) |
+| captures still in memory get saved before the engine is killed, so closing or updating no longer drops them | <img src="assets/type/fix.png" height="22" alt="Fix"> | [#31](https://github.com/mirusu400/Lanius/pull/31) |
+| the Fuzzer tab reads a run once instead of once per result (O(n²)), so all results show up about 2x sooner | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#32](https://github.com/mirusu400/Lanius/pull/32) |
+| diffs run in a Web Worker with Myers' O(ND), so comparing two responses no longer freezes the proxy | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#33](https://github.com/mirusu400/Lanius/pull/33) |
 
 Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
