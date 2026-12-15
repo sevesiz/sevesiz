@@ -34,13 +34,20 @@ as admin.
 | **Linux kernel**<br>NC-SI trusted the NIC's channel count, so a bad value hung the driver or oopsed the kernel | <img src="assets/type/fix.png" height="22" alt="Fix"> | [c37dc36](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) |
 | **Fastify**<br>route contexts now share one hidden class, so hot-path reads stop going megamorphic | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#7356](https://github.com/fastify/fastify/pull/7356) |
 | **Fastify**<br>`request.url` isn't the route you hit (`/%61dmin` → `/admin`), so don't gate auth on it | <img src="assets/type/docs.png" height="22" alt="Docs"> | [#7338](https://github.com/fastify/fastify/pull/7338) |
-| **Lanius** (mitmproxy desktop GUI)<br>fuzzer stopped re-reading the whole run per result (O(n²)), diffs moved off the proxy's event loop, captures survive shutdown | <img src="assets/type/perf.png" height="22" alt="Perf"> <img src="assets/type/fix.png" height="22" alt="Fix"> | [#31](https://github.com/mirusu400/Lanius/pull/31) [#32](https://github.com/mirusu400/Lanius/pull/32) [#33](https://github.com/mirusu400/Lanius/pull/33) |
 
 <sub>Both Fastify changes were backported to 5.x.</sub>
+
+### Lanius
 
 > [!TIP]
 > **Tool I recommend:** [Lanius](https://github.com/mirusu400/Lanius), a desktop GUI around mitmproxy.
 > I use it all the time, and it's been genuinely useful.
+
+| contribution | type | ref |
+|:--|:--|:--|
+| fuzzer stopped re-reading the whole run per result (O(n²)) | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#31](https://github.com/mirusu400/Lanius/pull/31) |
+| diffs moved off the proxy's event loop | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#32](https://github.com/mirusu400/Lanius/pull/32) |
+| captures survive shutdown and updates | <img src="assets/type/fix.png" height="22" alt="Fix"> | [#33](https://github.com/mirusu400/Lanius/pull/33) |
 
 Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
