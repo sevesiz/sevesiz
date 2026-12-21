@@ -16,6 +16,18 @@ as admin.
 - breaking: pentesting (web, API, mobile), code review, bug bounties
 - messing around: ML experiments that may or may not work
 
+### Building
+
+<a href="https://github.com/lootless/lootless">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lootless/lootless/main/.github/assets/hero-dark.png">
+    <img src="https://raw.githubusercontent.com/lootless/lootless/main/.github/assets/hero-light.png" alt="Lootless. Get breached. Lose nothing. A secure-by-default web framework and isolation layer for Node.js." width="100%">
+  </picture>
+</a>
+
+**[Lootless](https://github.com/lootless/lootless)** is what I'm building now. It assumes something will get popped
+and makes sure the attacker finds nothing worth taking. The RCEs below are exactly what it exists to contain.
+
 ### Disclosures
 
 | project | severity | cvss | advisory |
@@ -29,25 +41,19 @@ as admin.
 
 ### Upstream
 
-| project | type | ref |
-|:--|:--|:--|
-| **Linux kernel**<br>NC-SI trusted the NIC's channel count, so a bad value hung the driver or oopsed the kernel | <img src="assets/type/fix.png" height="22" alt="Fix"> | [c37dc36](https://git.kernel.org/netdev/net/c/c37dc36c4bfb) |
-| **Fastify**<br>route contexts now share one hidden class, so hot-path reads stop going megamorphic | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#7356](https://github.com/fastify/fastify/pull/7356) |
-| **Fastify**<br>`request.url` isn't the route you hit (`/%61dmin` → `/admin`), so don't gate auth on it | <img src="assets/type/docs.png" height="22" alt="Docs"> | [#7338](https://github.com/fastify/fastify/pull/7338) |
+<table>
+  <tr><th align="left">project</th><th align="left">change</th><th align="left">type</th><th align="left">ref</th></tr>
+  <tr><td valign="top"><b>Linux&nbsp;kernel</b></td><td>NC-SI no longer trusts the NIC's channel count (driver hang, oops)</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://git.kernel.org/netdev/net/c/c37dc36c4bfb">c37dc36</a></td></tr>
+  <tr><td rowspan="2" valign="top"><b>Fastify</b></td><td>route contexts share one hidden class (monomorphic hot path)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/fastify/fastify/pull/7356">#7356</a></td></tr>
+  <tr><td><code>request.url</code> isn't the matched route: don't gate auth on it</td><td><img src="assets/type/docs.png" height="22" alt="Docs"></td><td><a href="https://github.com/fastify/fastify/pull/7338">#7338</a></td></tr>
+  <tr><td rowspan="5" valign="top"><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b></td><td>unsaved captures are kept when the engine is killed</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/31">#31</a></td></tr>
+  <tr><td>Fuzzer results show up ~2x sooner (O(n²) → O(n))</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/32">#32</a></td></tr>
+  <tr><td>diffs run in a Web Worker (Myers' O(ND)), no more freezes</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/33">#33</a></td></tr>
+  <tr><td>WAL checkpoint on exit, so a copied project keeps its latest captures</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/34">#34</a></td></tr>
+  <tr><td>exit stops the project off the main thread (1.2 s freeze → 45 ms)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/35">#35</a></td></tr>
+</table>
 
-<sub>Both Fastify changes were backported to 5.x.</sub>
-
-### Lanius
-
-> [!TIP]
-> **Tool I recommend:** [Lanius](https://github.com/mirusu400/Lanius), a desktop GUI around mitmproxy.
-> I use it all the time, and it's been genuinely useful.
-
-| contribution | type | ref |
-|:--|:--|:--|
-| captures still in memory get saved before the engine is killed, so closing or updating no longer drops them | <img src="assets/type/fix.png" height="22" alt="Fix"> | [#31](https://github.com/mirusu400/Lanius/pull/31) |
-| the Fuzzer tab reads a run once instead of once per result (O(n²)), so all results show up about 2x sooner | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#32](https://github.com/mirusu400/Lanius/pull/32) |
-| diffs run in a Web Worker with Myers' O(ND), so comparing two responses no longer freezes the proxy | <img src="assets/type/perf.png" height="22" alt="Perf"> | [#33](https://github.com/mirusu400/Lanius/pull/33) |
+<sub>Both Fastify changes were backported to 5.x. Lanius is a desktop GUI around mitmproxy; I use it all the time.</sub>
 
 Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
