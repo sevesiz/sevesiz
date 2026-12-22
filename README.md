@@ -34,7 +34,10 @@ and makes sure the attacker finds nothing worth taking. The RCEs below are exact
 |:--|:--|:--|:--|
 | **Mercurius**<br>unauthenticated RCE when `jit` is enabled | <img src="assets/sev/critical.png" height="22" alt="Critical"> | 9.8 | [GHSA-f28r-xfwq-677h](https://github.com/mercurius-js/mercurius/security/advisories/GHSA-f28r-xfwq-677h) |
 | **Budibase**<br>host code execution via templated email subjects | <img src="assets/sev/critical.png" height="22" alt="Critical"> | 9.0 | [GHSA-j922-9xgc-6rpq](https://github.com/Budibase/budibase/security/advisories/GHSA-j922-9xgc-6rpq) |
+| **cozzle**<br>a repo's git config could run commands through lazy fetch from an `ext::` remote | <img src="assets/sev/high.png" height="22" alt="High"> | 7.8 | [GHSA-7f95-45pv-6fqm](https://github.com/teamBuzzle/cozzle/security/advisories/GHSA-7f95-45pv-6fqm) |
+| **cozzle**<br>a filter driver with an empty name wasn't blanked, so its clean command ran | <img src="assets/sev/high.png" height="22" alt="High"> | 7.8 | [GHSA-r4r8-xp5w-ch76](https://github.com/teamBuzzle/cozzle/security/advisories/GHSA-r4r8-xp5w-ch76) |
 | **Mercurius**<br>WebSocket subscriptions skipped GraphQL validation and the `onlyPersisted` allowlist | <img src="assets/sev/medium.png" height="22" alt="Medium"> | 6.5 | [GHSA-33qf-r9mm-7cfv](https://github.com/mercurius-js/mercurius/security/advisories/GHSA-33qf-r9mm-7cfv) |
+| **cozzle**<br>auto-fetch sent stored credentials through a proxy the repo's config named | <img src="assets/sev/medium.png" height="22" alt="Medium"> | 5.5 | [GHSA-jph7-jch9-9pvg](https://github.com/teamBuzzle/cozzle/security/advisories/GHSA-jph7-jch9-9pvg) |
 | **fail2ban**<br>ReDoS in an unreleased filter regex | <img src="assets/sev/low.png" height="22" alt="Low"> | | [GHSA-wmr3-vx6j-2mwx](https://github.com/fail2ban/fail2ban/security/advisories/GHSA-wmr3-vx6j-2mwx) |
 
 <sub>CVSS as listed in each advisory.</sub>
