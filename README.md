@@ -28,6 +28,16 @@ as admin.
 **[Lootless](https://github.com/lootless/lootless)** is what I'm building now. It assumes something will get popped
 and makes sure the attacker finds nothing worth taking. The RCEs below are exactly what it exists to contain.
 
+<a href="https://github.com/sevesiz/muntin">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sevesiz/muntin/main/docs/banner-dark.png">
+    <img src="https://raw.githubusercontent.com/sevesiz/muntin/main/docs/banner-light.png" alt="Muntin: every Claude Code session in one window" width="100%">
+  </picture>
+</a>
+
+**[Muntin](https://github.com/sevesiz/muntin)** is the other one: a Windows window for the Claude Code CLI.
+Every session in one list, up to 16 on screen, and what each one and its agents are doing.
+
 ### Disclosures
 
 <table>
@@ -48,8 +58,9 @@ and makes sure the attacker finds nothing worth taking. The RCEs below are exact
 <table>
   <tr><th align="left">project</th><th align="left">change</th><th align="left">type</th><th align="left">ref</th></tr>
   <tr><td valign="top"><b>Linux&nbsp;kernel</b></td><td>NC-SI no longer trusts the NIC's channel count (driver hang, oops)</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://git.kernel.org/netdev/net/c/c37dc36c4bfb">c37dc36</a></td></tr>
-  <tr><td rowspan="2" valign="top"><b>Fastify</b></td><td>route contexts share one hidden class (monomorphic hot path)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/fastify/fastify/pull/7356">#7356</a></td></tr>
+  <tr><td rowspan="3" valign="top"><b>Fastify</b></td><td>route contexts share one hidden class (monomorphic hot path)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/fastify/fastify/pull/7356">#7356</a></td></tr>
   <tr><td><code>request.url</code> isn't the matched route: don't gate auth on it</td><td><img src="assets/type/docs.png" height="22" alt="Docs"></td><td><a href="https://github.com/fastify/fastify/pull/7338">#7338</a></td></tr>
+  <tr><td>a 2xx with no matching response schema fails closed (500), not raw <code>JSON.stringify</code></td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/fastify/fastify/pull/7389">#7389</a></td></tr>
   <tr><td rowspan="5" valign="top"><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b></td><td>unsaved captures are kept when the engine is killed</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/31">#31</a></td></tr>
   <tr><td>Fuzzer results show up ~2x sooner (O(n²) → O(n))</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/32">#32</a></td></tr>
   <tr><td>diffs run in a Web Worker (Myers' O(ND)), no more freezes</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/33">#33</a></td></tr>
@@ -57,7 +68,7 @@ and makes sure the attacker finds nothing worth taking. The RCEs below are exact
   <tr><td>exit stops the project off the main thread (1.2 s freeze → 45 ms)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/35">#35</a></td></tr>
 </table>
 
-<sub>Both Fastify changes were backported to 5.x. Lanius is a desktop GUI around mitmproxy; I use it all the time.</sub>
+<sub>Fastify #7356 and #7338 were backported to 5.x; #7389 is semver-major, so it ships in the next major. Lanius is a desktop GUI around mitmproxy; I use it all the time.</sub>
 
 Also tied 5th of 495 at a Korean bug bounty contest (2026 Dongnam Bug Bounty).
 
