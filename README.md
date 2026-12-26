@@ -61,12 +61,25 @@ Every session in one list, up to 16 on screen, and what each one and its agents 
   <tr><td rowspan="3" valign="top"><b>Fastify</b></td><td>route contexts share one hidden class (monomorphic hot path)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/fastify/fastify/pull/7356">#7356</a></td></tr>
   <tr><td><code>request.url</code> isn't the matched route: don't gate auth on it</td><td><img src="assets/type/docs.png" height="22" alt="Docs"></td><td><a href="https://github.com/fastify/fastify/pull/7338">#7338</a></td></tr>
   <tr><td>a 2xx with no matching response schema fails closed (500), not raw <code>JSON.stringify</code></td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/fastify/fastify/pull/7389">#7389</a></td></tr>
-  <tr><td rowspan="5" valign="top"><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b></td><td>unsaved captures are kept when the engine is killed</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/31">#31</a></td></tr>
+</table>
+
+<details><summary><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b>: 10 merged PRs (captures, Fuzzer, diffs, exit, deletes, proxy stream, plugins)</summary>
+<br>
+
+<table>
+  <tr><th align="left">change</th><th align="left">type</th><th align="left">ref</th></tr>
+  <tr><td>unsaved captures are kept when the engine is killed</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/31">#31</a></td></tr>
   <tr><td>Fuzzer results show up ~2x sooner (O(n²) → O(n))</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/32">#32</a></td></tr>
   <tr><td>diffs run in a Web Worker (Myers' O(ND)), no more freezes</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/33">#33</a></td></tr>
-  <tr><td>WAL checkpoint on exit, so a copied project keeps its latest captures</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/34">#34</a></td></tr>
+  <tr><td>checkpoint on exit, so a copy keeps the latest captures</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/34">#34</a></td></tr>
   <tr><td>exit stops the project off the main thread (1.2 s freeze → 45 ms)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/35">#35</a></td></tr>
+  <tr><td>a delete reports done even when its space can't be reclaimed</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/36">#36</a></td></tr>
+  <tr><td>deletes free space in steps (30 s proxy stall → none)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/37">#37</a></td></tr>
+  <tr><td>the Proxy tab resyncs when stream events are lost</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/39">#39</a></td></tr>
+  <tr><td>package plugins can use <code>from . import</code></td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/40">#40</a></td></tr>
+  <tr><td>a reopened plugin tab is told its new context</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/41">#41</a></td></tr>
 </table>
+</details>
 
 <sub>Fastify #7356 and #7338 were backported to 5.x; #7389 is semver-major, so it ships in the next major. Lanius is a desktop GUI around mitmproxy; I use it all the time.</sub>
 
