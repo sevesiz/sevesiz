@@ -64,7 +64,7 @@ Every session in one list, up to 16 on screen, and what each one and its agents 
   <tr><td>a 2xx with no matching response schema fails closed (500), not raw <code>JSON.stringify</code></td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/fastify/fastify/pull/7389">#7389</a></td></tr>
 </table>
 
-<details><summary><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b>: 10 merged PRs (captures, Fuzzer, diffs, exit, deletes, proxy stream, plugins)</summary>
+<details><summary><b><a href="https://github.com/mirusu400/Lanius">Lanius</a></b>: 17 merged PRs (captures, Fuzzer, deletes, Clear History, Brotli, media streaming, Intercept, Match &amp; Replace, HAR, plugins)</summary>
 <br>
 
 <table>
@@ -79,6 +79,13 @@ Every session in one list, up to 16 on screen, and what each one and its agents 
   <tr><td>the Proxy tab resyncs when stream events are lost</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/39">#39</a></td></tr>
   <tr><td>package plugins can use <code>from . import</code></td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/40">#40</a></td></tr>
   <tr><td>a reopened plugin tab is told its new context</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/41">#41</a></td></tr>
+  <tr><td>Brotli bodies over ~100 KB are decoded, so search and Match &amp; Replace see them</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/43">#43</a></td></tr>
+  <tr><td>Clear History without per-flow triggers (37 s → 0.6 s on 100k flows)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/44">#44</a></td></tr>
+  <tr><td>large media is passed to the client as it arrives (first byte 9.5 s → 0.04 s)</td><td><img src="assets/type/perf.png" height="22" alt="Perf"></td><td><a href="https://github.com/mirusu400/Lanius/pull/45">#45</a></td></tr>
+  <tr><td>the Fuzzer keeps CRLF in request bodies, so multipart uploads work</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/48">#48</a></td></tr>
+  <tr><td>editing a header in Intercept leaves the body bytes alone</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/49">#49</a></td></tr>
+  <tr><td>Match &amp; Replace leaves data no rule matched alone</td><td><img src="assets/type/fix.png" height="22" alt="Fix"></td><td><a href="https://github.com/mirusu400/Lanius/pull/50">#50</a></td></tr>
+  <tr><td>HAR 1.2 import and export for HTTP history</td><td><img src="assets/type/feat.png" height="22" alt="Feat"></td><td><a href="https://github.com/mirusu400/Lanius/pull/55">#55</a></td></tr>
 </table>
 </details>
 
